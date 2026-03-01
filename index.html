@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebAR Spatial Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============================================= -->
+  <!--  Hidden webcam element                         -->
+  <!-- ============================================= -->
+  <video id="webcam" autoplay playsinline></video>
+
+  <!-- ============================================= -->
+  <!--  Three.js renders here                         -->
+  <!-- ============================================= -->
+  <canvas id="ar-canvas"></canvas>
+
+  <!-- ============================================= -->
+  <!--  Loading overlay                               -->
+  <!-- ============================================= -->
+  <div id="loading-overlay">
+    <div class="loader-ring"></div>
+    <p>Initializing AR Pipeline…</p>
+  </div>
+
+  <!-- ============================================= -->
+  <!--  Floating UI — top-left project selector       -->
+  <!-- ============================================= -->
+  <div id="ui-panel">
+    <div class="ui-row">
+      <span class="ui-label">Project</span>
+      <select id="project-select">
+        <!-- Populated dynamically by ProjectManager -->
+      </select>
+    </div>
+    <div class="ui-divider"></div>
+    <div class="ui-row stats">
+      <span class="stat" id="stat-fps">-- fps</span>
+      <span class="stat" id="stat-state">IDLE</span>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!--  Hand status indicator — top-right             -->
+  <!-- ============================================= -->
+  <div id="hand-indicator">
+    <div id="hand-ring"></div>
+    <span id="hand-label">NO HAND</span>
+  </div>
+
+  <!-- ============================================= -->
+  <!--  Hint bar — bottom center                      -->
+  <!-- ============================================= -->
+  <div id="hint-bar">
+    <span>🤏 <strong>Pinch</strong> to grab &amp; drag</span>
+    <span class="hint-sep">│</span>
+    <span>🖐 <strong>Open hand</strong> stays stable · <strong>Swipe</strong> to spin</span>
+    <span class="hint-sep">│</span>
+    <span>🤲 <strong>Both hands pinch</strong> to scale</span>
+  </div>
+
+  <!-- ============================================= -->
+  <!--  Entry — Vite serves this as ES module         -->
+  <!-- ============================================= -->
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
